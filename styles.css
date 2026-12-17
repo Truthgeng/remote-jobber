@@ -167,3 +167,5 @@ details[open] .plus::after { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
+
+.sample-tag { display: inline-block; margin-left: .45rem; padding: .1rem .45rem; border: 1px solid #8ca7c0; border-radius: .3rem; color: var(--tint); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; }
