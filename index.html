@@ -44,57 +44,57 @@
       <div class="shell hero-layout">
         <div class="hero-copy">
           <p class="eyebrow">A self-paced course for Nigerian graduates</p>
-          <h1 id="hero-title"><span>you’ve finished school. you’ve served.</span> <span>now they want 3 years of experience for an entry-level job.</span></h1>
-          <p class="hero-question">where were you supposed to get it from?</p>
-          <p class="hero-text">learn how to land your first remote job from Nigeria, even if you’ve never been formally employed.</p>
+          <h1 id="hero-title"><span>You’ve finished school. You’ve served.</span> <span>Now they want 3 years of experience for an entry-level job.</span></h1>
+          <p class="hero-question">Where were you supposed to get it from?</p>
+          <p class="hero-text">Learn how to land your first remote job from Nigeria, even if you’ve never been formally employed.</p>
           <a class="button button-gold hero-cta" href="#course-offer"><span>Get the full course for <span data-price>₦4,999</span></span></a>
         </div>
         <figure class="hero-visual">
-          <img src="./assets/amara.jpg" width="1448" height="1086" alt="Illustration of Amara, the fictional graduate in the course, working on a laptop" fetchpriority="high">
+          <img src="./assets/amara-800.jpg" srcset="./assets/amara-800.jpg 800w, ./assets/amara-1448.jpg 1448w" sizes="(max-width: 47rem) 60vw, 50vw" width="1448" height="1086" alt="Illustration of Amara, the fictional graduate in the course, working on a laptop" fetchpriority="high">
         </figure>
       </div>
     </section>
 
     <section class="story" aria-label="Why your CV gets no reply">
       <div class="story-inner">
-        <p>you’ve sent out countless CVs. you’ve refreshed your email. you’ve even checked your spam folder.</p>
-        <p class="story-strong">nothing. not even a “we regret to inform you.”</p>
-        <p>but let me ask you something.</p>
-        <p>if i asked you today whether you have any experience in customer support, you’d probably say no.</p>
-        <p>but remember when you helped out at your aunty’s shop?</p>
-        <p>who was responding to customers on WhatsApp, confirming orders and following up on delayed deliveries?</p>
-        <p class="story-you">you.</p>
-        <p>now imagine having this on your CV.</p>
+        <p>You’ve sent out countless CVs. You’ve refreshed your email. You’ve even checked your spam folder.</p>
+        <p class="story-strong">Nothing. Not even a “we regret to inform you.”</p>
+        <p>But let me ask you something.</p>
+        <p>If I asked you today whether you have any experience in customer support, you’d probably say no.</p>
+        <p>But remember when you helped out at your aunty’s shop?</p>
+        <p>Who was responding to customers on WhatsApp, confirming orders and following up on delayed deliveries?</p>
+        <p class="story-you">You.</p>
+        <p>Now imagine having this on your CV.</p>
         <blockquote class="cv-line">“Handled customer enquiries via WhatsApp, processed orders and followed up on deliveries.”</blockquote>
-        <p>sounds familiar?</p>
-        <p>the same applies to your final year project, your time at your PPA during NYSC and even some of the things you’ve done for free.</p>
-        <p class="story-strong">you probably have more experience than you give yourself credit for.</p>
-        <p>you just need to know how to present it, create samples that prove you can do the work and find companies that actually hire from Nigeria.</p>
+        <p>Sounds familiar?</p>
+        <p>The same applies to your final year project, your time at your PPA during NYSC and even some of the things you’ve done for free.</p>
+        <p class="story-strong">You probably have more experience than you give yourself credit for.</p>
+        <p>You just need to know how to present it, create samples that prove you can do the work and find companies that actually hire from Nigeria.</p>
       </div>
     </section>
 
     <section class="course-overview" aria-labelledby="overview-title">
       <div class="shell overview-inner">
         <div class="pitch">
-          <h2 id="overview-title">here’s everything you get inside the course.</h2>
+          <h2 id="overview-title">Here’s everything you get inside the course.</h2>
           <ul class="pitch-list">
-            <li>a 53-page practical guide covering 8 chapters, from choosing a remote role to reviewing your first job offer.</li>
+            <li>A 53-page practical guide covering 8 chapters, from choosing a remote role to reviewing your first job offer.</li>
             <li>2 editable CV templates so you never have to start from a blank page.</li>
-            <li>an Excel workbook to track your applications and practise your interview answers.</li>
-            <li>a 30-day action plan so you know exactly what to do each day.</li>
+            <li>An Excel workbook to track your applications and practise your interview answers.</li>
+            <li>A 30-day action plan so you know exactly what to do each day.</li>
           </ul>
-          <p>you can start with your phone, even if you’ve never had a job before.</p>
-          <p>i won’t promise you a job. nobody honest can.</p>
-          <p class="story-strong">but the next time an application asks about your experience, you’ll know what to write and what to show.</p>
+          <p>You can start with your phone, even if you’ve never had a job before.</p>
+          <p>I won’t promise you a job. Nobody honest can.</p>
+          <p class="story-strong">But the next time an application asks about your experience, you’ll know what to write and what to show.</p>
         </div>
         <div class="course-offer" id="course-offer">
           <p class="course-price"><s data-launch-only><span class="sr-only">Regular price </span>₦10,000</s> <strong data-price>₦4,999</strong></p>
           <div class="countdown" data-launch-only>
-            <p>price returns to ₦10,000 in</p>
+            <p>Price returns to ₦10,000 in</p>
             <p class="clock" id="clock" role="timer">23 : 59 : 59</p>
           </div>
           <a class="button button-gold" href="#bundle" data-buy><span>Get the full course for <span data-price>₦4,999</span></span></a>
-          <p class="offer-note">one payment. PDF, Word and Excel files included.</p>
+          <p class="offer-note">One payment. PDF, Word and Excel files included.</p>
           <p class="launch-note">Checkout opens soon.</p>
         </div>
       </div>
@@ -204,6 +204,22 @@
     // LAUNCH is used during a visitor's first 24 hours, REGULAR after that.
     const CHECKOUT_LAUNCH = "";   // charges 4,999
     const CHECKOUT_REGULAR = "";  // charges 10,000
+
+    // On a weak connection an image can fail to load. Try it again up to 3 times.
+    document.querySelectorAll("main img").forEach((img) => {
+      const src = img.getAttribute("src");
+      let tries = 0;
+      const retry = () => {
+        if (tries >= 3) return;
+        tries += 1;
+        setTimeout(() => {
+          img.removeAttribute("srcset");
+          img.src = src + "?retry=" + tries;
+        }, 1500 * tries);
+      };
+      img.addEventListener("error", retry);
+      if (img.loading !== "lazy" && img.complete && !img.naturalWidth) retry();
+    });
 
     const WINDOW_MS = 24 * 60 * 60 * 1000;
     const KEY = "yfrj-first-visit";
