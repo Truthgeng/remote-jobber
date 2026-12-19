@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://remote-jobber.vercel.app/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Your First Remote Job, a course for Nigerian graduates, ₦9,900">
+  <meta property="og:image:alt" content="Your First Remote Job, a course for Nigerian graduates">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Your First Remote Job | A Course for Nigerian Graduates">
   <meta name="twitter:description" content="Build your CV, make a work sample and practise for interviews. A self-paced course for Nigerian graduates.">
@@ -44,9 +44,10 @@
       <div class="shell hero-layout">
         <div class="hero-copy">
           <p class="eyebrow">A self-paced course for Nigerian graduates</p>
-          <h1 id="hero-title">Your first remote job starts with the right preparation.</h1>
-          <p class="hero-text">Prepare your CV, build your LinkedIn profile, find roles you can do from Nigeria and practise for your first interview.</p>
-          <a class="button button-gold hero-cta" href="#course-offer" data-buy="Get the course for ₦9,900">Get started today</a>
+          <h1 id="hero-title"><span>you’ve finished school. you’ve served.</span> <span>now they want 3 years of experience for an entry-level job.</span></h1>
+          <p class="hero-question">where were you supposed to get it from?</p>
+          <p class="hero-text">learn how to land your first remote job from Nigeria, even if you’ve never been formally employed.</p>
+          <a class="button button-gold hero-cta" href="#course-offer"><span>Get the full course for <span data-price>₦4,999</span></span></a>
         </div>
         <figure class="hero-visual">
           <img src="./assets/amara.jpg" width="1448" height="1086" alt="Illustration of Amara, the fictional graduate in the course, working on a laptop" fetchpriority="high">
@@ -54,27 +55,47 @@
       </div>
     </section>
 
+    <section class="story" aria-label="Why your CV gets no reply">
+      <div class="story-inner">
+        <p>you’ve sent out countless CVs. you’ve refreshed your email. you’ve even checked your spam folder.</p>
+        <p class="story-strong">nothing. not even a “we regret to inform you.”</p>
+        <p>but let me ask you something.</p>
+        <p>if i asked you today whether you have any experience in customer support, you’d probably say no.</p>
+        <p>but remember when you helped out at your aunty’s shop?</p>
+        <p>who was responding to customers on WhatsApp, confirming orders and following up on delayed deliveries?</p>
+        <p class="story-you">you.</p>
+        <p>now imagine having this on your CV.</p>
+        <blockquote class="cv-line">“Handled customer enquiries via WhatsApp, processed orders and followed up on deliveries.”</blockquote>
+        <p>sounds familiar?</p>
+        <p>the same applies to your final year project, your time at your PPA during NYSC and even some of the things you’ve done for free.</p>
+        <p class="story-strong">you probably have more experience than you give yourself credit for.</p>
+        <p>you just need to know how to present it, create samples that prove you can do the work and find companies that actually hire from Nigeria.</p>
+      </div>
+    </section>
+
     <section class="course-overview" aria-labelledby="overview-title">
       <div class="shell overview-inner">
-        <div>
-          <h2 id="overview-title">Everything you need to get prepared.</h2>
-          <ul class="benefit-grid">
-            <li>Editable CV templates</li>
-            <li>LinkedIn profile setup</li>
-            <li>Job application tracker</li>
-            <li>Interview practice</li>
+        <div class="pitch">
+          <h2 id="overview-title">here’s everything you get inside the course.</h2>
+          <ul class="pitch-list">
+            <li>a 53-page practical guide covering 8 chapters, from choosing a remote role to reviewing your first job offer.</li>
+            <li>2 editable CV templates so you never have to start from a blank page.</li>
+            <li>an Excel workbook to track your applications and practise your interview answers.</li>
+            <li>a 30-day action plan so you know exactly what to do each day.</li>
           </ul>
+          <p>you can start with your phone, even if you’ve never had a job before.</p>
+          <p>i won’t promise you a job. nobody honest can.</p>
+          <p class="story-strong">but the next time an application asks about your experience, you’ll know what to write and what to show.</p>
         </div>
         <div class="course-offer" id="course-offer">
-          <div>
-            <h3>Start preparing for your next opportunity.</h3>
-            <p>The 53-page guide, two Word templates and the Excel practice workbook.</p>
+          <p class="course-price"><s data-launch-only><span class="sr-only">Regular price </span>₦10,000</s> <strong data-price>₦4,999</strong></p>
+          <div class="countdown" data-launch-only>
+            <p>price returns to ₦10,000 in</p>
+            <p class="clock" id="clock" role="timer">23 : 59 : 59</p>
           </div>
-          <div class="offer-action">
-            <p class="course-price">₦9,900</p>
-            <a class="button button-gold" href="#bundle" data-buy="Buy now">View the course bundle</a>
-            <p class="launch-note">Checkout opens soon.</p>
-          </div>
+          <a class="button button-gold" href="#bundle" data-buy><span>Get the full course for <span data-price>₦4,999</span></span></a>
+          <p class="offer-note">one payment. PDF, Word and Excel files included.</p>
+          <p class="launch-note">Checkout opens soon.</p>
         </div>
       </div>
     </section>
@@ -179,18 +200,45 @@
     </div>
   </footer>
   <script>
-    // Paste your Paystack or Selar checkout link between the quotes.
-    // Every buy button on the page then points to it.
-    const CHECKOUT_URL = "";
-    if (CHECKOUT_URL) {
-      document.querySelectorAll("[data-buy]").forEach((a) => {
-        a.href = CHECKOUT_URL;
-        a.target = "_blank";
-        a.rel = "noopener";
-        a.textContent = a.dataset.buy;
-      });
-      document.querySelectorAll(".launch-note").forEach((n) => { n.hidden = true; });
+    // Paste the checkout links between the quotes when they are ready.
+    // LAUNCH is used during a visitor's first 24 hours, REGULAR after that.
+    const CHECKOUT_LAUNCH = "";   // charges 4,999
+    const CHECKOUT_REGULAR = "";  // charges 10,000
+
+    const WINDOW_MS = 24 * 60 * 60 * 1000;
+    const KEY = "yfrj-first-visit";
+    const all = (q) => document.querySelectorAll(q);
+
+    // The first visit is saved once, so a refresh never restarts the countdown.
+    let start = Date.now();
+    try {
+      const saved = Number(localStorage.getItem(KEY));
+      if (saved > 0 && saved <= start) start = saved;
+      else localStorage.setItem(KEY, String(start));
+    } catch (e) { /* storage blocked: the countdown runs for this visit only */ }
+
+    function setCheckout(url) {
+      all("[data-buy]").forEach((a) => { a.href = url || "#bundle"; });
+      all(".launch-note").forEach((n) => { n.hidden = Boolean(url); });
     }
+
+    function tick() {
+      const left = start + WINDOW_MS - Date.now();
+      if (left <= 0) {
+        clearInterval(timer);
+        all("[data-launch-only]").forEach((n) => { n.hidden = true; });
+        all("[data-price]").forEach((n) => { n.textContent = "₦10,000"; });
+        setCheckout(CHECKOUT_REGULAR);
+        return;
+      }
+      const t = Math.min(Math.floor(left / 1000), 86399);
+      document.getElementById("clock").textContent =
+        [t / 3600, (t / 60) % 60, t % 60].map((n) => String(Math.floor(n)).padStart(2, "0")).join(" : ");
+    }
+
+    setCheckout(CHECKOUT_LAUNCH);
+    const timer = setInterval(tick, 1000);
+    tick();
   </script>
 </body>
 </html>
