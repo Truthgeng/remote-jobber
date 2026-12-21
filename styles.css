@@ -104,7 +104,7 @@ details[open] .plus::after { display: none; }
 .email-card a:focus-visible { outline: 3px solid var(--gold); outline-offset: -4px; }
 .email-card img { width: 100%; height: auto; }
 .email-card figcaption { border-top: 1px solid #41607b; padding: .85rem 1rem; }
-.example-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.example-grid, .proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .bundle { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(2rem, 7vw, 7rem); }
 .bundle-visual { min-width: 0; min-height: clamp(24rem, 41vw, 34rem); position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden; background: #e4edf6; border-radius: .45rem; }
@@ -149,7 +149,7 @@ details[open] .plus::after { display: none; }
   .course-offer { grid-template-columns: 1fr; padding-top: 1.12rem; }
   .offer-action { grid-template-columns: 1fr; gap: .59rem; }
   .offer-action .launch-note { grid-column: 1; }
-  .email-grid, .example-grid { grid-template-columns: 1fr; }
+  .email-grid, .example-grid, .proof-grid { grid-template-columns: 1fr; }
   .section-intro, .bundle, .faq { grid-template-columns: 1fr; gap: 1.45rem; }
   .chapter-grid { grid-template-columns: 1fr; }
   .bundle-visual { min-height: 20rem; }
@@ -168,7 +168,7 @@ details[open] .plus::after { display: none; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
 
-.sample-tag { display: inline-block; margin-left: .45rem; padding: .1rem .45rem; border: 1px solid #8ca7c0; border-radius: .3rem; color: var(--tint); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; }
+.sample-tag, .proof-tag { display: inline-block; margin-left: .45rem; padding: .1rem .45rem; border: 1px solid #8ca7c0; border-radius: .3rem; color: var(--tint); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; }
 
 
 /* Sales copy and 24-hour price */
